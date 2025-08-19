@@ -1,0 +1,226 @@
+/* experience.module.css */
+/* Modern Experience Section Styles */
+
+.experience-section {
+  width: 100%;
+  padding: 5rem 0;
+  background:
+    radial-gradient(1100px 700px at 5% 7%, #111 0, #0a0a12 80%, #080810 100%),
+    radial-gradient(44% 52% at 91% 6%, #00d4ff11, transparent 60%),
+    radial-gradient(37% 43% at 24% 82%, #7a5cff0d, transparent 62%);
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.experience-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 3rem;
+  background: linear-gradient(91deg, #00d4ff 25%, #7a5cff 67%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.experience-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, #00d4ff, #7a5cff);
+  border-radius: 4px;
+}
+
+.experience-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(120deg, rgba(0,212,255,0.12) 7%, rgba(122,92,255,0.10) 100%),
+    linear-gradient(100deg, rgba(255,255,255,0.10) 62%, rgba(20,22,38,0.92) 100%);
+  border-radius: 1.5rem;
+  border: 2px solid rgba(0,212,255,0.15);
+  box-shadow:
+    0 10px 40px 0 rgba(0,212,255,0.08),
+    0 6px 25px 1px #7a5cff15,
+    0 2px 15px 1px #fff3;
+  backdrop-filter: blur(12px) saturate(150%);
+  padding: 2rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.highlight-card {
+  border: 2px solid rgba(0,212,255,0.4);
+  background:
+    linear-gradient(120deg, rgba(0,212,255,0.2) 7%, rgba(122,92,255,0.16) 100%),
+    linear-gradient(100deg, rgba(255,255,255,0.15) 62%, rgba(20,22,38,0.96) 100%);
+  box-shadow:
+    0 15px 50px 0 rgba(0,212,255,0.2),
+    0 8px 30px 2px #7a5cff20;
+}
+
+.highlight-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(0,212,255,0.2), transparent 70%);
+  z-index: -1;
+}
+
+.experience-card-title {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff; /* Fallback color */
+  background: linear-gradient(93deg, #00d4ff 32%, #7a5cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.highlight-card .experience-card-title {
+  background: linear-gradient(93deg, #00d4ff 15%, #7a5cff 75%);
+  font-size: 1.5rem;
+}
+
+.description-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.date-line {
+  font-weight: 500;
+  color: #b3b8cc;
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+}
+
+.highlight-card .date-line {
+  color: #d1d6ff;
+  font-weight: 600;
+}
+
+.bullet-point {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+  color: #e5e9f7;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+.bullet-point::before {
+  content: "•";
+  color: #00d4ff;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1.2rem;
+}
+
+.highlight-card .bullet-point::before {
+  color: #7a5cff;
+}
+
+.experience-card:hover {
+  box-shadow:
+    0 25px 60px 0 #00d4ff25,
+    0 10px 45px 3px #7a5cff1f;
+  border-color: #00d4ff55;
+  transform: translateY(-0.5rem);
+}
+
+.highlight-card:hover {
+  box-shadow:
+    0 30px 70px 0 #00d4ff35,
+    0 12px 50px 3px #7a5cff28;
+  transform: translateY(-0.6rem);
+}
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 3.5rem 0;
+  }
+  
+  .experience-container {
+    padding: 0 1.5rem;
+  }
+  
+  .experience-title {
+    font-size: 2.2rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .experience-title::after {
+    width: 100px;
+    bottom: -0.8rem;
+    height: 3px;
+  }
+  
+  .experience-list {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .experience-card {
+    padding: 1.5rem;
+  }
+  
+  .experience-card-title {
+    font-size: 1.2rem;
+  }
+  
+  .highlight-card .experience-card-title {
+    font-size: 1.3rem;
+  }
+  
+  .bullet-point {
+    font-size: 1rem;
+    padding-left: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-title {
+    font-size: 1.8rem;
+  }
+  
+  .experience-card {
+    padding: 1.2rem;
+    border-radius: 1rem;
+  }
+  
+  .date-line {
+    font-size: 0.95rem;
+  }
+  
+  .bullet-point {
+    font-size: 0.95rem;
+  }
+}

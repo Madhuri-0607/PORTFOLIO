@@ -1,0 +1,137 @@
+/* Modern Header Styles */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  background: rgba(8, 8, 16, 0.4);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.header.scrolled {
+  padding: 0.8rem 0;
+  background: rgba(8, 8, 16, 0.9);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 5vw;
+  box-sizing: border-box;
+}
+
+.brand {
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  font-weight: 700;
+}
+
+.gradientText {
+  background: linear-gradient(93deg, #00d4ff 32%, #7a5cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.navLink {
+  color: rgba(247, 249, 255, 0.8);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: clamp(0.85rem, 3vw, 0.95rem);
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 0.3rem 0;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #7a5cff);
+  transition: width 0.3s ease;
+}
+
+.navLink:hover::after,
+.navLink.active::after {
+  width: 100%;
+}
+
+/* Mobile menu styles */
+.mobileMenuButton {
+  display: none;
+  background: none;
+  border: none;
+  color: #00d4ff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+  transition: transform 0.3s ease;
+}
+
+.mobileMenuButton:hover {
+  transform: scale(1.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mobileMenuButton {
+    display: block;
+  }
+  
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: rgba(8, 8, 16, 0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    border-left: 1px solid rgba(0, 212, 255, 0.1);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  .nav.active {
+    right: 0;
+  }
+  
+  .navLink {
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  .navLink:hover::after,
+  .navLink.active::after {
+    width: calc(100% - 2rem);
+    left: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerContent {
+    padding: 0 4vw;
+  }
+  
+  .nav {
+    width: 80%;
+  }
+}
